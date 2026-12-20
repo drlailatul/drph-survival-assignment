@@ -1,0 +1,96 @@
+---
+title: "Appendix A: AI workflow"
+subtitle: "GDT 500/3 Multivariable Analysis"
+author:
+  - "Dr. Mohd Sharif bin Mohd Ali (24203196)"
+  - "Dr. Nurul Nadjwa binti Mohamed Shokri (24203297)"
+  - "Dr. Lailatul Nur binti Noor Azmi (24203200)"
+  - "Dr. Nur Ainatun Nadrah binti Mizam (24203207)"
+lang: en-GB
+format:
+  html:
+    embed-resources: true
+    toc: true
+---
+
+# Project environment
+
+We used Claude Opus 5.5 in Claude Code, inside the Claude desktop app on Windows 11. Claude Code can read and write files in one project folder and run commands there. The analysis ran in R 4.6.1 with survival 3.8-6, survminer 0.5.2, dplyr 1.2.1 and knitr 1.52. The reports were rendered with Quarto 1.11.9. One folder held everything: the data and dictionary, the report, the plan, and a `notes` folder for prompts and checks.
+
+# Context and data protection
+
+The AI worked from four sources:
+
+- the assignment brief
+- `data_dictionary.md`, for variable meanings and codes
+- `AGENTS.md`, for standing rules, such as "ask before assuming" and "never type a result by hand"
+- `implementation.md`, for the agreed plan, model decisions and word budget
+
+The AI wrote `AGENTS.md` and `implementation.md` from our first prompt and our answers to its questions. We approved the plan before any analysis.
+
+Only synthetic data were used, so no patient information reached the AI. The lecturer's brief and our email addresses were kept out of the public repository.
+
+# Prompts
+
+Our strategy was one detailed prompt for the whole task, then one short instruction per step. This let us check each output before the next began. Four key prompts follow; the full set is in [`notes/prompts.md`](notes/prompts.md).
+
+**1. Plan first.**
+
+> "Use RREAAAPP flow. create AGENTS.md. create and generate your plan and save as implementation.md. ask me questions until you understand. do not execute and run analysis yet."
+
+The AI asked eight questions. They exposed a conflict: our prompt used age groups in the final model, but the data dictionary described a spline.
+
+**2. Keep decisions with us.**
+
+> "Recommend what to do, but don't change anything until I agree."
+
+At Step 2c the AI made four recommendations and waited. We accepted all four.
+
+**3. State the model-building rules.**
+
+> "Compare backward and forward likelihood-ratio selection"
+
+The two methods disagreed on age group (p = 0.062). The AI stopped and asked, and we kept age group as clinically important. After checking fit and the literature, we asked for a spline for age, which fitted better. Both methods then kept age.
+
+**4. Keep numbers traceable.**
+
+> "Use inline R for every number and cross-reference each table and figure."
+
+Every result in the text is therefore calculated when the report renders.
+
+**Iteration.** The first Results draft was 345 words and left out ECOG 1, whose confidence interval included 1. The AI shortened the text and added ECOG 1 before showing us the section.
+
+# Workflow architecture
+
+The work followed eight steps: Reason, Read, Explore, Assume, Apply, Assess, Present and Publish (RREAAAPP). @fig-workflow shows the sequence.
+
+```{mermaid}
+%%| label: fig-workflow
+%%| fig-cap: "Workflow from data to publication. Orange boxes are decisions made by the group."
+flowchart TD
+  A["Brief, data, dictionary"] --> B["1 Reason: questions, plan, objectives"]
+  B --> G1{"Group approves plan"}
+  G1 --> C["2a Read and 2b Explore"]
+  C --> D["2c Assume: pre-model checks"]
+  D --> G2{"Group decides on ECOG, Karnofsky, calories, age"}
+  G2 --> E["2d Apply: KM, log-rank, Cox"]
+  E --> G3{"Group settles how age enters"}
+  G3 --> F["2e Assess: diagnostics, sensitivity"]
+  F --> H["3 Present: text with inline R"]
+  H --> G4{"Group approves Results"}
+  G4 --> I["4 Publish: appendices, README"]
+  I --> G5{"Group approves file list"}
+  G5 --> J["GitHub"]
+  V["Verification log and independent R script"] -.-> C
+  V -.-> E
+  V -.-> F
+  V -.-> H
+  classDef human fill:#FCE3CF,stroke:#B5472F,color:#222;
+  class G1,G2,G3,G4,G5 human;
+```
+
+One AI agent did all the work. We used no sub-agents because each step depended on the one before, and a single conversation kept every decision in view. The tools were file editing, the command line (R, Quarto and text utilities) and a question form for our decisions. One skill, a checklist for plain writing, was used when drafting the Interpretation and Summary.
+
+After the first draft, we gave the AI two textbooks and our course notes to check the methods against. This led to three added checks and several corrections, described in Appendix B. The AI also searched PubMed for studies on age and survival, wrote SPSS syntax for us to run, and drafted the appendices, including the self-assessment. The reflection was drafted from points we supplied.
+
+Each step ended in the same way: render the report, check the new numbers by a second route, record problems in `notes/verification_log.md`, and stop.

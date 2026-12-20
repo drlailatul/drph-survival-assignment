@@ -1,0 +1,101 @@
+---
+title: "Appendix B: Evaluation of the report"
+subtitle: "GDT 500/3 Multivariable Analysis"
+author:
+  - "Dr. Mohd Sharif bin Mohd Ali (24203196)"
+  - "Dr. Nurul Nadjwa binti Mohamed Shokri (24203297)"
+  - "Dr. Lailatul Nur binti Noor Azmi (24203200)"
+  - "Dr. Nur Ainatun Nadrah binti Mizam (24203207)"
+lang: en-GB
+format:
+  html:
+    embed-resources: true
+    toc: true
+bibliography: references.bib
+---
+
+# Verification strategy
+
+AI can produce code that runs but is wrong, text that does not match its tables, and confident claims without support. We used a separate check for each of these risks.
+
+| Risk | Check | Where to see it |
+|:--------------------|:-------------------------------------|:------------------------|
+| Data read or recoded wrongly | Raw file counted with `awk`, without R, and compared with the prepared data. The report stops rendering if they differ | `report.qmd`, chunk `check-raw` |
+| Wrong estimates | Kaplan-Meier, log-rank, Cox model, likelihood-ratio test and C-index recalculated from their formulas in base R, without the `survival` package | `notes/verify_independent.R`, `notes/verify_output.txt` |
+| Text does not match tables | All numbers come from inline R. A script listed each decimal number in the Results and searched the tables for it, then each was compared with the table it cites | `notes/verification_log.md` |
+| Statements in words become untrue | Claims such as "only ECOG 0 and 2-3 differed" are tested in code | `report.qmd`, chunk `text-helpers` |
+| Assumptions not checked | Proportional hazards tested with `cox.zph` on four time scales, and by a likelihood-ratio test of interactions with log time | `notes/verification_log.md` |
+| Code gives wrong answers in general | The same methods run on the leukaemia remission data printed in Kleinbaum and Klein [-@kleinbaum2012, p. 30] and compared with the answers in that book. Of 18 results, 16 matched exactly and two differed by 0.001 from rounding | `notes/verify_textbook.R`, `notes/verify_textbook_output.txt` |
+| Methods differ from accepted practice | Methods compared with two textbooks [@kleinbaum2012; @musa2024] and our course lecture and practical notes [@musa2026] | @tbl-crosscheck |
+| Code works on one computer only | A friend re-ran the code in Positron and reported similar results | Reported to the group |
+| Result depends on the software | SPSS syntax and the R values to compare with it are prepared. SPSS uses Breslow ties, so it is compared with Breslow values from R. **SPSS results still to be added** | `notes/spss_check.sps`, `notes/spss_comparison.md` |
+| Clinical importance of age | Four published studies checked. Two found worse survival in older patients after adjustment: age 70 and over [@blanchard2011] and 80 and over [@gu2020]. A pooled trial analysis found no clear difference [@feliciano2018]. The fourth supports the sex and ECOG findings [@kawaguchi2010] | `report.qmd`, Interpretation |
+| Figures wrong or misleading | Each figure opened and inspected | `notes/verification_log.md` |
+| Invented references | Package and dataset references taken from R's own documentation. Journal references checked in PubMed | `references.bib` |
+| AI makes decisions for us | The AI stopped after every step, and the group made the modelling decisions | `notes/prompts.md` |
+
+All recalculated values agreed with the report to the precision shown.
+
+| Topic | Source | Our report | Outcome |
+|:-----------------|:---------------------------------|:---------------------------|:-----------------|
+| Comparing curves | Log-rank, confirmed with Peto-Peto (Musa et al., pp. 219-221) | Log-rank only | **Peto-Peto added.** Same conclusions |
+| Testing a variable | Likelihood-ratio test preferred to Wald when in doubt (Kleinbaum and Klein, p. 104) | Likelihood-ratio tests for selection | Agrees |
+| Proportional hazards | Use graphs and tests together (Kleinbaum and Klein, p. 183) | Log-minus-log and Schoenfeld plots, and tests | Agrees. Wording changed from "held" to "no violation found", because a test cannot prove the assumption |
+| Categories for a continuous variable | Two or three meaningful, balanced groups (Kleinbaum and Klein, p. 173) | Three age groups for the Kaplan-Meier curves | Agrees. In the Cox model, age is now a spline |
+| Interactions | Likelihood-ratio test and clinical judgement (Musa et al., pp. 230-232) | Likelihood-ratio tests | Agrees |
+| Screening cut-off | p < 0.20 (course notes) | p < 0.25 | Differs, but selects the same variables |
+| Keeping a variable | p < 0.05 in backward elimination, or a coefficient change of about 20% (course notes) | Removal at p > 0.10 | Differs, but the final model meets both rules. All three variables have p < 0.05 |
+| Goodness of fit | Grønnesby-Borgan test (course notes) | Not done | **Added** (p = 0.680 in the final model) |
+| Influential patients | Flag values above the mean plus three SD and refit (course notes) | Two patients removed as a check | **Rule adopted.** Three patients flagged |
+
+: Methods compared with the textbooks and course notes {#tbl-crosscheck}
+
+**Limits of this strategy.** The same AI wrote the report and the checking code, so a shared misunderstanding could pass both. The textbook example is the strongest check, because the correct answers were published by others. The AI read the relevant pages of the textbooks, not the whole books. The re-run in Positron used the same code and the same language, so it shows that the work can be reproduced, not that the methods are right. We did not record which values were compared. For two of the four journal papers, the AI read only the abstract.
+
+# Findings
+
+| Problem found | Why it mattered | What was done |
+|:--------------------------------|:---------------------------|:---------------------------|
+| The data dictionary described a different final model (age spline) from our instructions | The documents would have contradicted each other | Age groups chosen first, then replaced by the spline (below) |
+| Our prompt stated some findings in advance, such as age not being linear | The AI could have repeated them without testing | Treated as expectations and tested. All were supported |
+| Backward and forward selection disagreed on age group (p = 0.062) | The final model depended on the method | Age group was kept as clinically important at first. With the spline, both methods keep age |
+| Age groups hid the effect of age | The hazard is flat until about 70 and then rises. Grouping gave p = 0.064 and a worse fit (AIC 1450.0); the spline gives p = 0.003 and AIC 1443.5 | Final model changed to the spline. Age groups are now a sensitivity analysis. Sex and ECOG results barely change |
+| The spline was chosen after we had seen both results | Choosing the better-fitting form can make a p-value look too good | Stated here. The spline was also in our data dictionary before the analysis, and 3 df has the lowest AIC of the forms compared |
+| We had called age group a confounder | Removing it changed the sex and ECOG coefficients by at most 9.8%, below the 20% rule in our course notes | Reason corrected |
+| Three patients influence the borderline ECOG 1 result | Without them, ECOG 1 becomes significant (HR 1.55, 1.05 to 2.29). Age, sex and ECOG 2-3 remain significant | Reported in the Results. All patients kept |
+| The goodness-of-fit p-value depends on the number of risk groups | With age groups it ranged from 0.059 to 0.256 for four to ten groups. With the spline it is above 0.38 for all of them | Reported as "no clear misfit" |
+| Numbers at risk did not line up with the time axis | The curve could be misread. The AI's first explanation was incomplete | Panels aligned in code and inspected again |
+| The overall p-value for the age spline was first a Wald test (p < 0.001) | It did not match the method used elsewhere and looked stronger | Replaced by the likelihood-ratio test (p = 0.003) |
+| The first Results draft left out ECOG 1 (HR 1.44, 0.98 to 2.12) | Selective reporting | Added |
+| The first draft rounded a 7.0% change up to "8%" | Inaccurate | Replaced by the calculated value |
+| After the change to a spline, the AI wrote that the misfit for men aged 70 and over with ECOG 2-3 had gone | It had not. All five died, and the model expected about one death | Caught by comparing observed and expected deaths. Limitation put back in the report |
+| The report had 19 tables and 9 figures in the main text | Key results were hard to find | Secondary output moved to a supplement |
+| Robust standard errors made ECOG 1 appear significant | With only 18 institutions, these errors can be too small | Described as inconclusive |
+| One render failed with a package loading error | Possible reproducibility problem | Cause not found. It has not happened again |
+
+# Self-assessment
+
+| Criterion | Score | Justification |
+|:-----------------------------|------:|:-------------------------------------------------|
+| Objectives | 5/5 | Question, outcome, time origin, censoring and hypotheses are defined |
+| Analysis | 14/15 | Kaplan-Meier, log-rank, model building and assumption checks are complete. Age is modelled by the best-fitting form, and both selection methods agree. That form was settled after seeing the results |
+| Results | 14/15 | All required results are reported and verified. Four tables and four figures are in the main Results, and the rest are in a supplement. The text is still full of numbers |
+| Interpretation | 13/15 | Median survival, curves and hazard ratios are explained plainly, limitations are stated, and findings are compared with four published studies. The public health meaning is brief |
+| Summary | 4/5 | Short and consistent with the results |
+| Writing and word limit | 4/5 | 998 words. The Results text is dense |
+| Environment and context | 5/5 | Tools, versions, context files and data protection are described |
+| Prompts | 4/5 | Purposeful, and the key prompts are shown. Later prompts asked for checks against textbooks and literature. Most corrections of wording were by the AI |
+| Workflow architecture | 8/10 | Clear steps and decision points. A second agent or person could have reviewed the work |
+| Evaluation | 13/15 | Systematic, and found real errors. Methods tested on a published example and compared with two textbooks, course notes and literature. The SPSS check is prepared but not yet done, and one AI wrote both the report and most checks |
+| Reproducibility | 5/5 | Member names, data dictionary and synthetic data included, and the code renders from a clean copy |
+| **Total** | **89/100** | |
+
+# Reflection
+
+**What AI did well.** AI was very helpful in the analysis. It wrote working code quickly, kept a record of every check, and pointed out conflicts between our documents.
+
+**Why human verification is a must.** AI can invent facts or run the wrong analysis and still sound confident. In this project it called age group a confounder, cited a book it had not opened, and left out ECOG 1 from its first Results draft. Every result therefore needs to be checked by a person against the data, the textbooks and the literature.
+
+**What we learned about model building.** We took p < 0.05 as significant, but a p-value should not decide the model alone. A variable that is not significant in simple Cox regression should still be tested in the multiple model if it is clinically important. Age was our example. As age groups, its simple Cox p-value was 0.305, but we kept it because we expected older patients to have a poorer prognosis. The way a variable enters the model also matters. As a spline, age was significant (p = 0.003), and the hazard at 75 was 1.9 times that at 60. The studies we found did not all agree on the effect of age.
+
+**What we would do differently.** We would repeat the final model in other software, such as SPSS, before accepting it. We would also correct the data dictionary before starting and avoid writing expected findings into the prompts.

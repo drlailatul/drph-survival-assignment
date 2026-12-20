@@ -1,0 +1,14 @@
+# Lecturer's assignment brief: not ours to publish
+drph_survival_ai_assignment.pdf
+
+# Local and generated files
+.claude/
+.quarto/
+**/*.quarto_ipynb
+*_files/
+*_cache/
+.Rproj.user/
+.Rhistory
+.RData
+.Renviron
+.env

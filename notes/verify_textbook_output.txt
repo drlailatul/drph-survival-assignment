@@ -1,0 +1,26 @@
+                                   Result Page     Book     Ours    Match
+                Median, treatment (weeks)   30  23.0000  23.0000      Yes
+                  Median, placebo (weeks)   30   8.0000   8.0000      Yes
+              Survival, treatment, week 6   65   0.8571   0.8571      Yes
+              Survival, treatment, week 7   65   0.8067   0.8067      Yes
+             Survival, treatment, week 10   65   0.7529   0.7529      Yes
+             Survival, treatment, week 13   65   0.6902   0.6902      Yes
+             Survival, treatment, week 16   65   0.6275   0.6275      Yes
+             Survival, treatment, week 22   65   0.5378   0.5378      Yes
+             Survival, treatment, week 23   65   0.4482   0.4482      Yes
+            Log-rank chi-square, survdiff   70  16.7900  16.7900      Yes
+        Log-rank chi-square, hand-written   70  16.7900  16.7900      Yes
+           Model 1, treatment coefficient  102   1.5090   1.5090      Yes
+           Model 2, treatment coefficient  102   1.2940   1.2940      Yes
+                    Model 2, treatment SE  102   0.4220   0.4220      Yes
+             Model 2, log WBC coefficient  102   1.6040   1.6040      Yes
+                      Model 2, log WBC SE  102   0.3290   0.3290      Yes
+                  Model 2, log likelihood  102 -72.2800 -72.2790 Rounding
+ Interaction, likelihood-ratio chi-square  104   0.4280   0.4270 Rounding
+
+Proportional hazards test, model 2 (the book, p. 182, reports p = 0.917 and 0.944;
+it uses Stata/SAS versions of the test, so exact agreement is not expected):
+       chisq df     p
+rx     0.000  1 0.993
+w      0.011  1 0.916
+GLOBAL 0.011  2 0.994
