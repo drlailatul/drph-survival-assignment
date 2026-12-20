@@ -107,6 +107,9 @@ Tool: Claude Opus 5.5 in Claude Code (Claude desktop app). All prompts were give
 | "for analysis, use spline for age then since it fits better. for results, please improve so that the marks goes up." | Final model refitted with an age spline; Results shortened and secondary output moved to a supplement |
 | "Push now" | Public repository created and 21 files pushed |
 | "organize my folder and create another subfolder if needed" | Data, appendices and checks moved into subfolders |
+| "can you compare my findings with our group in this link" | Compared with the group's submitted report; same data, similar sex and ECOG results |
+| "Label as practice" | Repository labelled as a practice version |
+| "Add it" | Missing-data limitation added to the report |
 
 ## Question asked during Step 2d
 

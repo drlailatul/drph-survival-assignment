@@ -1,6 +1,6 @@
 ---
 title: "Appendix A: AI workflow"
-subtitle: "GDT 500/3 Multivariable Analysis"
+subtitle: "GDT 500/3 Multivariable Analysis. Practice version, not the official submission"
 author:
   - "Dr. Mohd Sharif bin Mohd Ali (24203196)"
   - "Dr. Nurul Nadjwa binti Mohamed Shokri (24203297)"

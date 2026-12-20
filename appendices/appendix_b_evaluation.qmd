@@ -1,6 +1,6 @@
 ---
 title: "Appendix B: Evaluation of the report"
-subtitle: "GDT 500/3 Multivariable Analysis"
+subtitle: "GDT 500/3 Multivariable Analysis. Practice version, not the official submission"
 author:
   - "Dr. Mohd Sharif bin Mohd Ali (24203196)"
   - "Dr. Nurul Nadjwa binti Mohamed Shokri (24203297)"
@@ -70,6 +70,7 @@ All recalculated values agreed with the report to the precision shown.
 | The first draft rounded a 7.0% change up to "8%" | Inaccurate | Replaced by the calculated value |
 | After the change to a spline, the AI wrote that the misfit for men aged 70 and over with ECOG 2-3 had gone | It had not. All five died, and the model expected about one death | Caught by comparing observed and expected deaths. Limitation put back in the report |
 | The report had 19 tables and 9 figures in the main text | Key results were hard to find | Secondary output moved to a supplement |
+| The report did not say that most patients excluded for missing data had died | 17 of the 18 patients left out of variable selection died (94%), against 68% of those included, so the missing data may not be random | Found by comparing this report with the group's submitted report. Limitation added |
 | Robust standard errors made ECOG 1 appear significant | With only 18 institutions, these errors can be too small | Described as inconclusive |
 | One render failed with a package loading error | Possible reproducibility problem | Cause not found. It has not happened again |
 

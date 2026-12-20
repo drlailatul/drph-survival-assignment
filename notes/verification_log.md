@@ -258,3 +258,15 @@ Interpretation raised from 12 to 13 and Evaluation from 12 to 13; total 87. Eval
 ## Folder reorganised, 21 December 2026
 
 Data moved to `data/`, the appendices to `appendices/`, and the checking scripts and SPSS files from `notes/` to `checks/`. File paths were updated. No data, analysis or result changed. Older entries and prompts may show the earlier locations.
+
+## Comparison with the group's submitted report, 21 December 2026
+
+Compared with `nadjwashokri/Survival-Analysis`. This repository is a separate practice version.
+
+| Check | Result |
+|---|---|
+| Data | Identical files |
+| Group's final model (age groups), refitted | Matches their report: women 0.45, ECOG 1 1.44, ECOG 2-3 2.33, age 70 and over 1.54; AIC 1450.0 |
+| Age 75 against 55, spline | 1.78 (1.17 to 2.71) in both reports |
+| Test of non-linear age | p = 0.010 here (227 patients), p = 0.028 in theirs, which also adjusts for weight loss (213 patients) |
+| Gap found here | 17 of the 18 patients excluded from variable selection died (94%), against 142 of 210 included (68%). Limitation added; other sentences shortened to keep the word limit |

@@ -1,6 +1,6 @@
 ---
 title: "Prognostic factors for survival in advanced lung cancer"
-subtitle: "Kaplan-Meier and Cox proportional hazards analysis of synthetic data. GDT 500/3 Multivariable Analysis"
+subtitle: "Kaplan-Meier and Cox proportional hazards analysis of synthetic data. GDT 500/3 Multivariable Analysis. Practice version, not the official submission"
 lang: en-GB
 author:
   - "Dr. Mohd Sharif bin Mohd Ali (24203196)"
@@ -146,6 +146,10 @@ old_men <- d_final$sex == "Male" & d_final$age >= 70 & d_final$ecog == "2-3"
 old_obs <- sum(d_final$event[old_men])
 old_exp <- old_obs - sum(residuals(fit_final, type = "martingale")[old_men])
 
+# Patients left out of variable selection because of missing data
+excl_n <- nrow(lung) - cc_plan[["n"]]
+excl_deaths <- sum(lung$event) - cc_plan[["deaths"]]
+
 # Statements made in words in the text; the render stops if one stops being true
 stopifnot(
   setequal(names(simple_p)[simple_p < 0.25],
@@ -159,7 +163,8 @@ stopifnot(
   ph[, "p"] > 0.05, gof_p > 0.05, length(infl) == 3, lrt_final["pvalue"] < 0.001,
   exp(confint(fit_final))["ecog1", 1] < 1, exp(confint(fit_noinfl))["ecog1", 1] > 1,
   exp(confint(fit_noinfl))["sexFemale", 2] < 1, exp(confint(fit_noinfl))["ecog2-3", 1] > 1,
-  age_hr(fit_noinfl, 75)$lo > 1, sum(lung$age >= 80) == 3, old_obs > 2 * old_exp
+  age_hr(fit_noinfl, 75)$lo > 1, sum(lung$age >= 80) == 3, old_obs > 2 * old_exp,
+  excl_deaths / excl_n > cc_plan[["deaths"]] / cc_plan[["n"]]
 )
 ```
 
@@ -455,15 +460,15 @@ par(op)
 
 **Survival.** Half of the patients died within about `r round(med_all["median"])` months, and an estimated `r round(100 * s_all$surv[3])`% survived two years. After three months, women's survival curve stayed above men's.
 
-**Prognostic factors.** Among patients of the same age and ECOG score, women had a `r round(100 * (1 - exp(coef(fit_final)[["sexFemale"]])))`% lower hazard of death than men. Patients with ECOG 2-3 had `r f1(exp(coef(fit_final)[["ecog2-3"]]))` times the hazard of those with ECOG 0. Both findings agree with a large registry study [@kawaguchi2010]. ECOG 1 was inconclusive. Risk changed little until about 70, then rose: at 75 the hazard was `r f1(age75_final$hr)` times that at 60. Age groups hid this pattern. Older patients also had worse survival in two studies [@blanchard2011; @gu2020], but not in a pooled trial analysis [@feliciano2018]. Associations do not prove cause.
+**Prognostic factors.** Among patients of the same age and ECOG score, women had a `r round(100 * (1 - exp(coef(fit_final)[["sexFemale"]])))`% lower hazard of death than men. Patients with ECOG 2-3 had `r f1(exp(coef(fit_final)[["ecog2-3"]]))` times the hazard of those with ECOG 0. Both findings agree with a large registry study [@kawaguchi2010]. ECOG 1 was inconclusive. Risk changed little until about 70, then rose: at 75 the hazard was `r f1(age75_final$hr)` times that at 60. Older patients also had worse survival in two studies [@blanchard2011; @gu2020], but not in a pooled trial analysis [@feliciano2018]. Associations do not prove cause.
 
 **Public health meaning.** If real data confirm these findings, age over 70 and poor ECOG score could help services identify patients for early palliative care. The model is too weak to predict an individual patient's survival.
 
-**Limitations.** The data are synthetic, so results must not guide care. We assumed that censoring was unrelated to prognosis. Tumour stage, treatment and smoking were not recorded, so confounding is likely. Only three patients were aged 80 or over. Risk was underestimated for men aged 70+ with ECOG 2-3. The model was not tested in other patients.
+**Limitations.** The data are synthetic, so results must not guide care. Censoring was assumed unrelated to prognosis. Variable selection may be biased: `r excl_deaths` of the `r excl_n` patients excluded for missing data died. Stage, treatment and smoking were unrecorded, so confounding is likely. Only three patients were aged 80 or over. Risk was underestimated for men aged 70+ with ECOG 2-3. The model lacks external validation.
 
 # Summary
 
-In these synthetic data, median survival was `r f1(med_all["median"])` months. Male sex, ECOG 2-3 and age above about 70 were independently associated with a higher hazard of death. No violation of proportional hazards was found. ECOG and age could help in planning care if this is confirmed in real patients.
+In these synthetic data, median survival was `r f1(med_all["median"])` months. Male sex, ECOG 2-3 and age above about 70 were independently associated with a higher hazard of death. No violation of proportional hazards was found. If confirmed in real patients, ECOG and age could guide care planning.
 
 **Word count:** 998 words (main text, excluding tables, figures, captions, code, the model equation, references and supplementary material).
 
