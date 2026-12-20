@@ -1,6 +1,8 @@
 # Prognostic factors for survival in advanced lung cancer
 
-Group assignment for **GDT 500/3 Multivariable Analysis**, DrPH programme: an AI-assisted survival analysis using Kaplan-Meier curves and the Cox proportional hazards model.
+> **Practice version, not the official submission.** This is a separate re-analysis made for learning. The group's submitted assignment is at [nadjwashokri/Survival-Analysis](https://github.com/nadjwashokri/Survival-Analysis). The main difference is that age enters the final Cox model as a spline here, and as age groups in the submission.
+
+Based on the group assignment for **GDT 500/3 Multivariable Analysis**, DrPH programme: an AI-assisted survival analysis using Kaplan-Meier curves and the Cox proportional hazards model.
 
 ## Group members
 
