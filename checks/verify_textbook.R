@@ -3,7 +3,7 @@
 # Leukaemia remission data (Freireich et al., 1963), printed on p. 30.
 # The same R functions used in report.qmd, and the hand-written formulas in
 # verify_independent.R, are run on these data and compared with the printed answers.
-# Run from the project folder:  Rscript notes/verify_textbook.R
+# Run from the project folder:  Rscript checks/verify_textbook.R
 
 library(survival)
 

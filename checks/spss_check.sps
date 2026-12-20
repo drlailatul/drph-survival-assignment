@@ -1,7 +1,7 @@
 * Independent check of the final Cox model in SPSS.
 * Change the file path below to where lung_synthetic.csv is saved, then Run > All.
 * NA entries are read as system-missing; SPSS may show a warning for each, which is expected.
-* SPSS uses the Breslow method for ties, so compare with notes/spss_comparison.md.
+* SPSS uses the Breslow method for ties, so compare with checks/spss_comparison.md.
 
 GET DATA
   /TYPE=TXT

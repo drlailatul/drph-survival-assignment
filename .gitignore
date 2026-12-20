@@ -1,5 +1,6 @@
 # Lecturer's assignment brief: not ours to publish
-drph_survival_ai_assignment.pdf
+brief/
+*.pdf
 
 # Local and generated files
 .claude/

@@ -13,26 +13,35 @@ Group assignment for **GDT 500/3 Multivariable Analysis**, DrPH programme: an AI
 
 ## Dataset
 
-`lung_synthetic.csv` contains 228 simulated patients and 10 variables. It has the same columns and coding as `survival::lung`, the public, de-identified North Central Cancer Treatment Group lung cancer data in the R package `survival`. No complete row matches a row in that dataset. The repository contains no real patient data.
+`data/lung_synthetic.csv` contains 228 simulated patients and 10 variables. It has the same columns and coding as `survival::lung`, the public, de-identified North Central Cancer Treatment Group lung cancer data in the R package `survival`. No complete row matches a row in that dataset. The repository contains no real patient data.
 
-The outcome is death from any cause. Time runs from study entry to death or last contact, in months. Every variable is described in [data_dictionary.md](data_dictionary.md).
+The outcome is death from any cause. Time runs from study entry to death or last contact, in months. Every variable is described in [data/data_dictionary.md](data/data_dictionary.md).
 
 **The results come from simulated patients and must not be used to guide care.**
 
 ## Contents
 
+```
+report.qmd, report.html   main report
+README.md, AGENTS.md, implementation.md, references.bib
+data/                     synthetic data and data dictionary
+appendices/               Appendix A and Appendix B
+checks/                   R and SPSS checks of the results
+notes/                    prompts and verification log
+```
+
 | File | Content |
 |---|---|
 | `report.qmd`, `report.html` | Analytic report with supplementary tables and figures (source and rendered) |
-| `appendix_a_ai_workflow.qmd`, `.html` | Appendix A: how AI was used |
-| `appendix_b_evaluation.qmd`, `.html` | Appendix B: verification, findings, self-assessment, reflection |
-| `lung_synthetic.csv`, `data_dictionary.md` | Data and variable descriptions |
+| `appendices/appendix_a_ai_workflow.qmd`, `.html` | Appendix A: how AI was used |
+| `appendices/appendix_b_evaluation.qmd`, `.html` | Appendix B: verification, findings, self-assessment, reflection |
+| `data/lung_synthetic.csv`, `data/data_dictionary.md` | Data and variable descriptions |
 | `AGENTS.md`, `implementation.md` | Instructions and plan given to the AI |
 | `notes/prompts.md` | Full prompts and decisions |
 | `notes/verification_log.md` | Checks made and problems found at each step |
-| `notes/verify_independent.R`, `notes/verify_output.txt` | Main results recalculated in base R, and the output |
-| `notes/verify_textbook.R`, `notes/verify_textbook_output.txt` | Our methods run on a published textbook example, and the output |
-| `notes/spss_check.sps`, `notes/spss_comparison.md` | SPSS syntax for the final model, and the R values to compare with it |
+| `checks/verify_independent.R`, `checks/verify_output.txt` | Main results recalculated in base R, and the output |
+| `checks/verify_textbook.R`, `checks/verify_textbook_output.txt` | Our methods run on a published textbook example, and the output |
+| `checks/spss_check.sps`, `checks/spss_comparison.md` | SPSS syntax for the final model, and the R values to compare with it |
 | `references.bib` | References |
 
 GitHub shows `.html` files as code. Download them and open them in a browser to read them.
@@ -51,8 +60,8 @@ GitHub shows `.html` files as code. Download them and open them in a browser to 
 
    ```
    quarto render report.qmd
-   quarto render appendix_a_ai_workflow.qmd
-   quarto render appendix_b_evaluation.qmd
+   quarto render appendices/appendix_a_ai_workflow.qmd
+   quarto render appendices/appendix_b_evaluation.qmd
    ```
 
    Use Render, not "Run All": some results quoted early in the text are calculated by chunks that appear later.
@@ -60,8 +69,8 @@ GitHub shows `.html` files as code. Download them and open them in a browser to 
 5. Optional: recalculate the main results without the `survival` package, and test the methods on a textbook example:
 
    ```
-   Rscript notes/verify_independent.R
-   Rscript notes/verify_textbook.R
+   Rscript checks/verify_independent.R
+   Rscript checks/verify_textbook.R
    ```
 
 Versions used: survival 3.8-6, survminer 0.5.2, dplyr 1.2.1, knitr 1.52.

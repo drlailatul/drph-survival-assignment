@@ -7,8 +7,8 @@ Instructions for any AI assistant working in this folder. Read this file, then `
 DrPH group assignment: a survival analysis report in Quarto, using R.
 
 - **Research question:** Which baseline characteristics predict time to death among patients with advanced lung cancer?
-- **Data:** `lung_synthetic.csv`, 228 synthetic patients and 10 variables, in the structure of `survival::lung`.
-- **Brief:** `drph_survival_ai_assignment.pdf` (local only, never pushed).
+- **Data:** `data/lung_synthetic.csv`, 228 synthetic patients and 10 variables, in the structure of `survival::lung`.
+- **Brief:** `brief/drph_survival_ai_assignment.pdf` (local only, never pushed).
 
 ## Workflow: RREAAAPP
 
@@ -40,7 +40,7 @@ DrPH group assignment: a survival analysis report in Quarto, using R.
 | Selection | Likelihood-ratio tests: enter at p < 0.05, remove at p > 0.10 |
 | `meal.cal` | Multiple-model candidate if simple Cox p < 0.25, or if the user judges it clinically important |
 
-Where `data_dictionary.md` disagrees with this table, this table wins.
+Where `data/data_dictionary.md` disagrees with this table, this table wins.
 
 ## Rules
 
@@ -48,7 +48,7 @@ Where `data_dictionary.md` disagrees with this table, this table wins.
 2. **Report what the output shows.** The user's prompts and the data dictionary mention expected findings (for example, that age is not linear). Treat them as expectations to check. If the output differs, tell the user and write the actual result.
 3. **Never type a result by hand.** Every number in the text comes from inline R.
 4. **Do not change data or model decisions silently.** Recommend, then wait for agreement.
-5. **Do not edit `lung_synthetic.csv`.**
+5. **Do not edit `data/lung_synthetic.csv`.**
 6. **Do not select variables with `step()`.** It uses AIC. Use likelihood-ratio tests on one fixed complete-case dataset.
 7. **Keep findings apart from meaning.** Results has findings only; meaning goes in Interpretation.
 8. **Do not invent references.** Cite only sources that have been checked, and packages through `citation()`.

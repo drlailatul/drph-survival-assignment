@@ -33,11 +33,11 @@ The plan below was written before the analysis, when only the brief, the data di
 | `report.html` | Step 2a onwards | Yes |
 | `notes/verification_log.md` | Step 2a | Yes |
 | `references.bib` | Step 3 | Yes |
-| `appendix_a_ai_workflow.qmd`, `appendix_b_evaluation.qmd`, and their HTML | Step 4 | Yes |
+| `appendices/appendix_a_ai_workflow.qmd`, `appendices/appendix_b_evaluation.qmd`, and their HTML | Step 4 | Yes |
 | `notes/prompts.md` (full prompts) | Step 4 | Yes, after a privacy check |
 | `README.md`, `.gitignore` | Step 4 | Yes |
-| `lung_synthetic.csv`, `data_dictionary.md` | Already here | Yes |
-| `drph_survival_ai_assignment.pdf` | Already here | **No** |
+| `data/lung_synthetic.csv`, `data/data_dictionary.md` | Already here | Yes |
+| `brief/drph_survival_ai_assignment.pdf` | Already here | **No** |
 
 ## 3. Word budget (limit 1,000)
 
@@ -152,7 +152,7 @@ If selection already keeps weight loss, analysis (c) becomes redundant and I wil
 
 1. **Appendix A** (at most 800 words): environment, context, 3-5 key prompts, workflow diagram, data protection.
 2. **Appendix B:** verification strategy, findings from the log, self-assessment against the rubric, reflection. Your group writes or confirms the scores and the reflection.
-3. Correct `data_dictionary.md`. Write `README.md` with members, dataset description and steps to reproduce.
+3. Correct `data/data_dictionary.md`. Write `README.md` with members, dataset description and steps to reproduce.
 4. Search every file for personal information and secrets. Re-render from a clean copy.
 5. Show the file list. After your yes, create the public repository and push.
 

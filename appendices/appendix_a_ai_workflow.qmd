@@ -22,7 +22,7 @@ We used Claude Opus 5.5 in Claude Code, inside the Claude desktop app on Windows
 The AI worked from four sources:
 
 - the assignment brief
-- `data_dictionary.md`, for variable meanings and codes
+- `data/data_dictionary.md`, for variable meanings and codes
 - `AGENTS.md`, for standing rules, such as "ask before assuming" and "never type a result by hand"
 - `implementation.md`, for the agreed plan, model decisions and word budget
 
@@ -32,7 +32,7 @@ Only synthetic data were used, so no patient information reached the AI. The lec
 
 # Prompts
 
-Our strategy was one detailed prompt for the whole task, then one short instruction per step. This let us check each output before the next began. Four key prompts follow; the full set is in [`notes/prompts.md`](notes/prompts.md).
+Our strategy was one detailed prompt for the whole task, then one short instruction per step. This let us check each output before the next began. Four key prompts follow; the full set is in [`notes/prompts.md`](../notes/prompts.md).
 
 **1. Plan first.**
 

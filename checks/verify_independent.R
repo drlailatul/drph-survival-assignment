@@ -1,8 +1,8 @@
 # Independent check of the main results in report.qmd.
 # Uses base R only: no survival, survminer or dplyr functions.
-# Run from the project folder:  Rscript notes/verify_independent.R
+# Run from the project folder:  Rscript checks/verify_independent.R
 
-d <- read.csv("lung_synthetic.csv")
+d <- read.csv("data/lung_synthetic.csv")
 month <- d$time / 30.4375
 dead  <- d$status == 2
 ecog  <- pmin(d$ph.ecog, 2)                 # 3 merged into 2

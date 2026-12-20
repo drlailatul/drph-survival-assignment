@@ -63,7 +63,7 @@ library(knitr)
 
 ```{r}
 #| label: data
-raw <- read.csv("lung_synthetic.csv")
+raw <- read.csv("data/lung_synthetic.csv")
 
 lung <- raw |>
   rename(

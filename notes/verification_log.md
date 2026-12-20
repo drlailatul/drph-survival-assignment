@@ -187,7 +187,7 @@ Final hazard ratios were verified in Step 2d.
 
 | Check | Result |
 |---|---|
-| `notes/verify_independent.R` (base R only) | Runs; output saved in `notes/verify_output.txt` and agrees with the report |
+| `checks/verify_independent.R` (base R only) | Runs; output saved in `checks/verify_output.txt` and agrees with the report |
 | Data dictionary corrected | Age, Karnofsky scores, meal calories, weight loss and final model now match the report |
 | Clean copy of the files to be published | Report and both appendices render; the verification script gives identical output |
 | Scan for email addresses, keys, tokens and local user paths | None of ours. One copyright line from a bundled library contains its author's address |
@@ -254,3 +254,7 @@ Interpretation raised from 12 to 13 and Evaluation from 12 to 13; total 87. Eval
 | Limitation added | Only three patients were aged 80 or over |
 | Layout | Four tables and four figures in Results; the rest in a supplement. `tbl-ph` and `tbl-fit` joined as `tbl-assess`; curves for sex and ECOG joined as `fig-km-groups` |
 | Main text | 998 of 1,000 words |
+
+## Folder reorganised, 21 December 2026
+
+Data moved to `data/`, the appendices to `appendices/`, and the checking scripts and SPSS files from `notes/` to `checks/`. File paths were updated. No data, analysis or result changed. Older entries and prompts may show the earlier locations.
